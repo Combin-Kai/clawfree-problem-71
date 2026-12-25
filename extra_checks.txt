@@ -1,0 +1,4 @@
+2 posets, permutations (2, 4) states, tableaux (5, 3)
+3 posets, permutations (7, 42) states, tableaux (74, 32)
+4 posets, permutations (40, 960) states, tableaux (1389, 537)
+5 posets, permutations (357, 42840) states, tableaux (36187, 14283)

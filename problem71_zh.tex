@@ -1,0 +1,376 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=23mm,bottom=22mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,fontspec,xcolor,booktabs,longtable,array,calc,hyperref,fancyhdr}
+\setmainfont{Noto Serif CJK SC}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}[Scale=.83]
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\definecolor{main}{HTML}{193D56}
+\definecolor{teal}{HTML}{136B6A}
+\hypersetup{colorlinks,urlcolor=teal,linkcolor=main}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}代数组合 \quad / \quad Problem 7.1}
+\fancyhead[R]{\sffamily\small\color{teal}研究笔记 \quad 2026.12.25}
+\fancyfoot[L]{\sffamily\small\color{teal}偏序表与隧道钩覆盖的直接双射}
+\fancyfoot[R]{\sffamily\small\color{teal}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}}
+\renewcommand{\section}[1]{{\sffamily\LARGE\color{main}\bfseries #1\par}\smallskip}
+\renewcommand{\subsection}[1]{\smallskip{\sffamily\Large\color{main}\bfseries #1\par}\smallskip}
+\renewcommand{\subsubsection}[1]{\smallskip{\sffamily\large\color{teal}\bfseries #1\par}}
+\newcommand{\real}[1]{#1}
+\begin{document}
+\fontsize{11pt}{17.1pt}\selectfont
+\abovedisplayskip=5pt\belowdisplayskip=5pt
+\abovedisplayshortskip=4pt\belowdisplayshortskip=4pt
+\renewcommand{\arraystretch}{1.18}
+\raggedbottom
+\section{Problem 7.1 的直接双射与标号障碍}\label{problem-7.1-ux7684ux76f4ux63a5ux53ccux5c04ux4e0eux6807ux53f7ux969cux788d}
+
+\textbf{研究笔记　·　2026 年 12 月 25 日}
+
+本文核对 Bayer、Castellano 和 Celano 的预印本 {[}1{]}（以下称 BCC，版本 v1）。原题见第 29 页。设 \(P\) 是 \(n\) 元 \((3+1)\)-free 偏序集，\(G=\operatorname{Inc}(P)\)，令 \(\lambda=(a,b,1^k)\)，其中 \(a\ge b\ge1\)，\(k=n-a-b\ge0\)。两种对象都恰好使用每个顶点一次。
+
+\subsection{结论}\label{ux7ed3ux8bba}
+
+\textbf{定理 1　直接双射。} 若数值标号是 \(P\) 的线性扩张，即 \(x<_P y\) 蕴涵 \(x<y\)，则 Problem 7.1 对所有 \(a,b,k\) 成立。第 1 至 4 节给出显式双射。它保留第一行的顶点集及整张图的边定向，第二行至多换出一个顶点并换入一个顶点。逆向使用完全相同的交换规则。
+
+\textbf{定理 2　任意标号的修正。} 记原文 Theorem 1.1 指定的集合为 \(\mathcal H\)，将 Definition 6.13 的最大独立前缀换成相应的全部汇点后记为 \(\widehat{\mathcal H}\)。对任意标号都有显式双射和包含关系
+
+\[
+ \mathcal T_P(\lambda)\ \longleftrightarrow\
+ \widehat{\mathcal H}\ \subseteq\ \mathcal H .
+\]
+
+更一般地，设 \(G\) 是任意有限无爪图。第 5 节的带符号对合给出 \[
+[s_\lambda]X_G=|\widehat{\mathcal H}|\geq0.
+\] 这里不要求 \(G\) 是不可比图。需要修正的是精确计数公式，非负性仍成立。
+
+所以对一份给定的带标号输入，原题存在双射当且仅当没有原规则接收、修正规则拒绝的覆盖。第 5 节的算法在这个条件下也给出原题的双射。
+
+\textbf{定理 3　原题的一般限制。} BCC 第 2.2 节允许顶点用正整数标号，第 7.1 题没有另列线性扩张假设。若固定任意给定标号，则原题的全称版本为假。
+
+\begin{itemize}
+\tightlist
+\item
+  最小反例有六个顶点，形状为 \((2,2,1,1)\)。两端数目为 \(20\) 和 \(21\)。最小的连通反例有七个顶点。
+\item
+  固定形状后，原题对所有这类偏序及所有标号成立，当且仅当 \(b=1\) 或 \(k\le1\)。
+\item
+  固定 \(G=\operatorname{Inc}(P)\) 后，原题对所有形状及标号成立，当且仅当 \(G\) 不含诱导 \(P_3\sqcup P_2\sqcup K_1\) 和 \(P_3\sqcup P_3\)。这里 \(P_j\) 是 \(j\) 阶路。
+\end{itemize}
+
+第 8 节另外回答原文第 29 页脚注 3 的下降集问题。所有结论均有组合证明，程序仅作交叉检查。本文为独立研究草稿，使用了生成式人工智能辅助数学推导、写作和程序检验，尚未经同行评审。
+
+\clearpage
+
+\subsection{1　用同一组数据描述两类对象}\label{ux7528ux540cux4e00ux7ec4ux6570ux636eux63cfux8ff0ux4e24ux7c7bux5bf9ux8c61}
+
+我们用 \(<\) 表示数值顺序，用 \(<_P\) 表示偏序。\(G\) 的边连接不可比点。\(G\) 无爪，因为爪的三片叶子在 \(P\) 中构成三元链，而中心与三者均不可比。独立集正好是链。
+
+\subsubsection{1.1　两个词与一个定向}\label{ux4e24ux4e2aux8bcdux4e0eux4e00ux4e2aux5b9aux5411}
+
+\(P\)-表的每行从左到右严格按 \(P\) 递增，每列的下格元素不能严格小于上格元素。把第一、二行的集合记作 \(A,B\)。按行从上到下、每行从左到右读，得到 \(A\mid B\mid T\)，其中 \(T\) 是单格行从上到下的词。
+
+BCC 的恒等置换覆盖中，每一钩就是一整行（Remark 2.7）。隧道词也写成 \(A\mid B\mid T\)，但前两行分别从右向左读。对两种读词均把每条边从较后端指向较前端。没有出边的点称为汇点。设 \(O\) 是删去 \(A\) 后的定向，令
+
+\[
+ D=\operatorname{sink}(O),\qquad K=G[A\cup D].
+\]
+
+\(A\) 为独立集，\(B\subseteq D\)，\(D\) 也是独立集。给定 \(A,O\) 后，整张图的定向唯一，因为与 \(A\) 相接的边全指向 \(A\)。给定 \(B\subseteq D\) 后，余下顶点组成尾部。
+
+\subsubsection{1.2　恢复隧道词}\label{ux6062ux590dux96a7ux9053ux8bcd}
+
+对全图定向定义 \(r(x)=1+\max(\{r(y):x\to y\}\cup\{0\})\)，以 \(\kappa(x)=(r(x),x)\) 作字典序比较。由 BCC Definition 3.1，CG 下降正好是相邻键严格递减。每条边的较前端秩更小，因此一段键严格递减的词内不可能有边。
+
+反过来，分别把 \(A,B\) 按键递减排列，把余下顶点按键递增排列。这保持整张图的定向，因为 \(A\) 是汇点集的子集，\(B\) 是删去 \(A\) 后的汇点集的子集，尾部沿每条边的反方向读。故重新计算的键不变。这正是满足钩内下降和尾部无下降的唯一隧道词。
+
+\subsubsection{1.3　恢复表的尾部}\label{ux6062ux590dux8868ux7684ux5c3eux90e8}
+
+在 \(O-B\) 中，每次取当前汇点中按 \(P\) 最小者，输出后删除。当前汇点构成链，故选择唯一。若下一点严格小于刚取的点，两者没有边，下一点原本已可取，矛盾。所得尾词没有 \(P\) 下降。
+
+若另一个合法读法在某一步略过最小汇点 \(z\)，直到读出 \(z\) 前，经过的点都与 \(z\) 无边，因而都能与 \(z\) 比较。第一个点大于 \(z\)，到达 \(z\) 时必有相邻 \(P\) 下降。这证明了唯一性。
+
+\clearpage
+
+\subsection{2　格词条件与列条件}\label{ux683cux8bcdux6761ux4ef6ux4e0eux5217ux6761ux4ef6}
+
+\subsubsection{2.1　前两行的列条件}\label{ux524dux4e24ux884cux7684ux5217ux6761ux4ef6}
+
+本段假设标号为线性扩张。设 \(A=(x_1<_P\cdots<_P x_a)\)，\(B=(y_1<_P\cdots<_P y_{b+j})\)，其中 \(j\ge0\)。二部无爪图 \(H=G[A\cup B]\) 是路与偶圈的并。每条奇阶路选数值较小的端点，孤点选自身。将所选点递增排列，属于 \(A\) 写 \(1\)，属于 \(B\) 写 \(2\)。称所得词满足 \(j\)-格词条件，若每个前缀的 \(\#2-\#1\le j\)。
+
+\textbf{引理 1。} \(j\)-格词条件等价于 \(y_{j+t}\not<_P x_t\) 对所有 \(1\le t\le b\) 成立。
+
+\textbf{证明。} 不同连通分支在 \(P\) 中整体可比。分支外一点若与分支内每点可比，则与一条边的两端比较的方向必相同，否则两端可比。沿路径传播，再在另一分支传播即可。因此端点词按分支的偏序先后排列。格词条件等价于每个完整分支前缀中的 \(B\) 点数至多比 \(A\) 点数多 \(j\)。
+
+若某前缀有 \(u\) 个 \(A\) 点及至少 \(u+j+1\) 个 \(B\) 点，则 \(u<b\) 且 \(y_{u+j+1}<_P x_{u+1}\)。反方向还要处理同一分支内部的列比较。
+
+格词条件成立时，预备 \(j\) 个虚拟位置。每个偶分支取完美匹配，每条奇阶路取一个只漏掉多数侧一个端点的匹配。顺序处理分支，把多余的 \(A\) 点留用，把多余的 \(B\) 点配给前面留下的 \(A\) 点或虚拟位置。前缀不等式保证位置够用。分支内的配对两点不可比，跨分支的 \(B\) 点严格大于配给它的 \(A\) 点。因此若 \(y_{j+t}<_P x_t\)，前 \(j+t\) 个 \(B\) 点只能配给 \(j\) 个虚拟位置和前 \(t-1\) 个 \(A\) 点，矛盾。证毕。
+
+\subsubsection{2.2　表的尾部接缝}\label{ux8868ux7684ux5c3eux90e8ux63a5ux7f1d}
+
+设 \(j=0\)，\(m=\min D\)。按第 1.3 节恢复尾部。表的第二行到第三行的列条件恰等价于 \(m\in B\)。若 \(m\notin B\)，它在 \(O-B\) 中仍是汇点，故尾部首点不大于 \(m<_P y_1\)。反之，若尾部首点小于 \(y_1\)，则它小于整个 \(B\)，与 \(B\) 无边，故本就在 \(D\) 中，推出 \(m\notin B\)。尾部为空时 \(D=B\)。
+
+\clearpage
+
+\subsection{3　自然标号下，只交换一次}\label{ux81eaux7136ux6807ux53f7ux4e0bux53eaux4ea4ux6362ux4e00ux6b21}
+
+对 \(v\in D\)，令 \(H_v=G[A\cup B\cup\{v\}]\)。按 BCC Definition 6.13 的次序择点。先在那些为 \(H_v\) 中奇阶路较小端点的 \(v\) 中取最小者（I 类）。若没有，再在偶阶路端点中取最小者（II 类）。若也没有，取最小候选（III 类）。候选集为 \(D\) 时记所得点为 \(s_B\)。原文使用的候选集 \(Z\) 是 \(B\) 连同最长的、加到 \(B\) 后仍独立的尾部前缀。
+
+\textbf{引理 2。} 总有 \(B\subseteq Z\subseteq D\)。线性扩张标号下，从 \(Z\) 和从 \(D\) 选出的点相同。
+
+\textbf{证明。} 前一断言由词的定向立即得到。若 \(v\in D\setminus Z\)，设 \(u\) 是第一个不能加入 \(Z\) 的尾部点，取它在 \(Z\) 内的邻点 \(w\)。\(u\) 在 \(v\) 前且不在 \(D\)。由于 \(v\) 的全部出邻点都在 \(A\)，而尾键递增，有
+
+\[
+ 2\le r(u)\le r(v)\le2.
+\]
+
+所以 \(u<v\)，\(r(w)=1\)，\(uv,vw\) 均非边。若 \(v<w\)，线性扩张将给出 \(u<_P v<_P w\)，与 \(uw\) 为边矛盾。于是 \(w<v\)。因 \(w\) 在 \(H_w\) 中孤立，它是更早的 I 类点。故任何额外候选均不能获选。证毕。
+
+\textbf{引理 3。} 对任意标号，切换 \(s_B\) 的归属不改变获选点及其优先类别。在线性扩张标号下，切换 \(m=\min D\) 的归属也有同样性质。
+
+\textbf{证明。} 候选 \(v\) 在 \(H_v\) 和 \(K\) 中度数相同，故 I、II 类点只能是 \(K\) 的路端点。孤点总为 I 类。只有一个 \(D\) 端点的非平凡路，该端点总是 II 类。若一条路有两个 \(D\) 端点 \(u<v\)，本路最佳候选恒为 \(u\)。当从 \(u\) 到 \(v\) 的其余全部 \(D\) 点都在 \(B\) 中时，\(u\) 为 I 类，否则在第一处缺口前以 \(A\) 点结束，\(u\) 为 II 类，\(v\) 也不可能为 I 类。因而本路最佳候选及类别与 \(u\) 是否在 \(B\) 中无关。若无 \(D\) 端点，始终选 \(\min D\)。
+
+自然标号下，同一条路上相邻出现的两个 \(D\) 点在 \(D\) 的全序中必相继。否则介于两者之间的 \(D\) 点也与共同的 \(A\) 邻点不可比，形成爪。故路上的 \(D\) 点按序单调，若 \(m\) 在一条两端均属 \(D\) 的非平凡路上，必为较小端点。其他路的最佳类别不依赖内部点的归属。证毕。
+
+\clearpage
+
+\subsection{4　正向算法、逆向算法和例子}\label{ux6b63ux5411ux7b97ux6cd5ux9006ux5411ux7b97ux6cd5ux548cux4f8bux5b50}
+
+固定 \(A,O\)。对满足普通格词条件的 \(b\) 元集合 \(B\subseteq D\)，定义
+
+\[
+ \Phi(B)=
+ \begin{cases}
+ B,&m,s_B\text{ 同在 }B\text{ 或同不在 }B,\\
+ B\mathbin{\triangle}\{m,s_B\},&\text{恰有一个在 }B.
+ \end{cases}
+\]
+
+两次切换可先做 \(s_B\)，再做 \(m\)。由引理 3，交换后获选点不变，所以 \(\Phi^2\) 为恒等。以下证明它将包含 \(m\) 的合法集合与包含自身获选点的合法集合互相对应。
+
+\textbf{正向。} 读出 \(P\)-表的 \(A,B,O\)。由引理 1 和第 2.2 节，\(B\) 满足普通格词且 \(m\in B\)。置 \(C=\Phi(B)\)。若要交换，就是将 \(m\) 换成在 \(D\) 链上更大的 \(s_B\)。把 \(C\) 按 \(P\) 排好后每个位置都不早于原来，故引理 1 的列条件仍成立。又 \(s_C=s_B\in C\)。按第 1.2 节恢复隧道词，把两长块从右向左填回。引理 2 保证原文三条要求均满足。
+
+\textbf{逆向。} 从覆盖读出 \(A,C,O\)。若 \(m\in C\)，不换。否则先将 \(m\) 加入 \(C\) 得 \(F\)。在链序中只是最前面多了一个元素，故由引理 1，\(F\) 满足 \(1\)-格词条件，且 \(s_F=s_C\in C\)。再删除 \(s_F\)。
+
+若它是 I 类，则删去奇阶路的一个端点后，该路贡献的一个 \(2\) 消失。它是词中的第一个 \(2\)，因为所有贡献 \(2\) 的较小端点都属于 I 类候选。删去前的前缀只有 \(1\)，后续前缀的超额减少 \(1\)，故恢复普通格词。若它是 II 或 III 类，删前没有任何 \(2\)，由引理 3 删后也没有。于是 \(\Phi(C)\) 满足普通格词且含 \(m\)。按链序恢复前两行，再按第 1.3 节恢复尾部。定向不变，两边恢复唯一，故正反互逆。定理 1 得证。
+
+\subsubsection{例 1　原文 Figure 16 的表去了哪里}\label{ux4f8b-1-ux539fux6587-figure-16-ux7684ux8868ux53bbux4e86ux54eaux91cc}
+
+原图是标准标号的五阶路。原表的行读词为 \(1\,3\mid 2\,5\mid 4\)。若直接照抄填法，隧道词为 \(3\,1\mid 5\,2\mid 4\)，第二块中 \(5\) 的秩为 \(1\)、\(2\) 的秩为 \(2\)，故不合格。按上述算法，\(D=B=\{2,5\}\)，第二行集合不换。只需按键重排，得到
+
+\[
+ 3\,1\mid 2\,5\mid 4,\qquad
+ \text{对应的秩为}\quad 1,1\mid 2,1\mid 2 .
+\]
+
+第二块变成下降。前两块的奇阶路为 \(1-2-3\) 和孤点 \(5\)，端点词为 \(12\)，获选点为 \(5\)，所以三个条件都成立。实际覆盖的第二行从左到右填 \(5,2\)。
+
+\subsubsection{例 2　需要交换的六阶路}\label{ux4f8b-2-ux9700ux8981ux4ea4ux6362ux7684ux516dux9636ux8def}
+
+令 \(i<_P j\) 当且仅当 \(i+1<j\)。下图左为 \(P\)-表，右为实际覆盖的填法。箭头上注明第二行的集合交换。
+
+\[
+ \begin{array}{|c|c|}\hline 1&3\\\hline 2&4\\\hline 6&\multicolumn{1}{c}{}\\\cline{1-1}5&\multicolumn{1}{c}{}\\\cline{1-1}\end{array}
+ \qquad\xrightarrow{\quad 2\ \mapsto\ 6\quad}\qquad
+ \begin{array}{|c|c|}\hline 1&3\\\hline 6&4\\\hline 2&\multicolumn{1}{c}{}\\\cline{1-1}5&\multicolumn{1}{c}{}\\\cline{1-1}\end{array}
+\]
+
+此时 \(D=\{2,4,6\}\)，\(m=2\)，孤点 \(6\) 是获选点。换出 \(2\)，换入 \(6\)。得到隧道词 \(3\,1\mid4\,6\mid2\mid5\)。逆向交换 \(6,2\) 即恢复原表。
+
+\clearpage
+
+\subsection{5　任意标号的转移算法}\label{ux4efbux610fux6807ux53f7ux7684ux8f6cux79fbux7b97ux6cd5}
+
+现给出从一种标号的修正覆盖到另一种标号的修正覆盖的双射。全程不改变实际顶点的名字，只改变用来比较标号的全序。给定 \(0\le j\le k\)，取两个不交独立集 \(A,B\)，其余 \(k-j\) 点的诱导图配一个无环定向 \(R\)。允许以下两类状态
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+类型 & \(|A|\) & \(|B|\) & 符号 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(0\) & \(a\) & \(b+j\) & \((-1)^j\) \\
+\(1\) & \(a+j+1\) & \(b-1\) & \((-1)^{j+1}\) \\
+\end{longtable}
+
+对每种标号顺序 \(L\) 定义一个对合 \(J_L\)。以下端点和优先级均按 \(L\) 判断。
+
+\textbf{第一步。} 按奇阶路端点词累计 \(d=\#2-\#1\)。类型 \(0\) 首次到达 \(j+1\)，或类型 \(1\) 首次到达 \(-j-1\) 时，交换该前缀各奇阶路的全部两色，切换类型，保持 \(j,R\)。两行大小变化正确，前缀累计值逐项反号，所以同一处首次命中反向阈值。类型 \(1\) 的终值为 \(b-a-j-2\)，必然命中。
+
+\textbf{第二步。} 尚未配对的状态属于类型 \(0\) 且满足 \(j\)-格词条件。将 \(R\) 扩成 \(G-A\) 上的 \(O\)，令所有与 \(B\) 相接的边指向 \(B\)。在 \(D=\operatorname{sink}(O)\) 中求 \(s_B\)。若 \(j=0\) 且 \(s_B\in B\)，则固定。否则翻转 \(s_B\) 在 \(B\) 中的归属，令 \(j'=|B'|-b\)，把 \(O\) 限制到余下顶点，作为新 \(R'\)。再扩回时得到同一 \(O\)。
+
+当加入 I 类点时，它所在的奇阶路去掉该端点后是偶阶路或空图，故加入只使端点词插入一个 \(2\)，缓冲量增 \(1\)。删除时删去第一个 \(2\)，缓冲量减 \(1\)。这里删除只会发生在 \(j>0\) 时。若属 II 或 III 类，切换前后都没有 \(2\)。加入时点来自余下顶点，故 \(j<k\)。引理 3 还保证获选点不变。于是第二步闭合且互逆。两个步骤都在非固定状态上反号，固定点恰为修正覆盖的编码。
+
+\textbf{转移。} 取一条线性扩张 \(L_0\)，先用定理 1。从 \(J_{L_0}\) 的固定点出发，依次做 \(J_L,J_{L_0},J_L,\ldots\)，到达 \(J_L\) 的固定点就停。把两个对合的非平凡配对分别连边，每点每色至多一条边。起点若非孤点，就在有限路径的端点，故不可能进入圈。两端符号都正，路径长为偶数，另一端必为 \(J_L\) 固定点。换序沿原路返回。最后，由 \(B\subseteq Z\subseteq D\)，若 \(s_B\in B\)，它在 \(Z\) 中仍获选。定理 2 得证。
+
+\textbf{符号和的独立核对。} 对任意无爪图，上述状态的符号和也是 Schur 系数。沿 Jacobi--Trudi 行列式的前两行展开，非零列对只能为 \(1,j+2\)，余子式的左上块为单位上三角阵，右下块给出 \(e_{k-j}\)，故
+
+\[
+ s_\lambda=\sum_{j=0}^k(-1)^j
+ (h_a h_{b+j}-h_{a+j+1}h_{b-1})e_{k-j}.
+\]
+
+与 \(X_G\) 作 Hall 内积，两个 \(h\) 指定两个独立色类，\(e_{k-j}\) 计余图的无环定向。后者也可直接由汇点容斥证明。按非空指定汇点集大小 \(i\) 赋号 \((-1)^{i-1}\)，指定集须独立，删去后定向任意。这与 \(e_r=\sum_{i=1}^r(-1)^{i-1}h_i e_{r-i}\) 的递推一致，空图初值为 \(1\)。
+
+\clearpage
+
+\begingroup
+\fontsize{10.5pt}{15.9pt}\selectfont
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+
+\subsection{6　最小反例和计数公式失效的位置}\label{ux6700ux5c0fux53cdux4f8bux548cux8ba1ux6570ux516cux5f0fux5931ux6548ux7684ux4f4dux7f6e}
+
+令 \(P\) 以 \((2,1,4,3,5,6)\) 为一条线性扩张。按该顺序让所有点对可比，唯独 \(14,35,56\) 三对不可比。被去掉的点对均在该序列中相继，传递性成立。故 \(G=K_1\sqcup P_2\sqcup P_3\)，无爪，从而 \(P\) 是 \((3+1)\)-free 的。现在保留顶点原有数值，不按该线性扩张重新编号。
+
+\subsubsection{6.1　原规则多出的词}\label{ux539fux89c4ux5219ux591aux51faux7684ux8bcd}
+
+取 \(\lambda=(2,2,1,1)\)，考察恒等置换的隧道词
+
+\[
+ 5\,2\mid6\,4\mid1\mid3,\qquad
+ \text{秩为}\quad 1,1\mid2,1\mid2\mid2 .
+\]
+
+前两块内部均为 CG 下降。尾部 \(1,3\) 同秩且递增。\(H\) 是边 \(56\) 和孤点 \(2,4\)，所以端点词为 \(12\)。\(1\) 与 \(4\) 相邻，故 \(Z=\{4,6\}\)。原规则选 I 类孤点 \(4\in B\)，接收该词。
+
+然而 \(D=\{3,4,6\}\)。对 \(3\)，图 \(H_3\) 含有奇阶路 \(3-5-6\)，\(3\) 是较小端点且小于 \(4\)，故修正规则选 \(3\notin B\)。于是 \(\widehat{\mathcal H}\subsetneq\mathcal H\)。由定理 2，原题在此输入下不可能有双射。这个结论不依赖穷举。
+
+\subsubsection{6.2　核对精确数目}\label{ux6838ux5bf9ux7cbeux786eux6570ux76ee}
+
+用 Gasharov 的 \(P\)-表公式 {[}2{]}，表数为 \([s_{(2,2,1,1)}]X_G\)。由 \(X_{P_3}=e_2e_1+3e_3\) 和 \(X_{P_2}=2e_2\)，取标准对合 \(\omega\) 并特化到两变量后，该系数为
+
+\[
+ [s_{(4,2)}](2h_2^2h_1^2+6h_3h_2h_1)
+ =2(8-4)+6(5-3)=20.
+\]
+
+括号内分别为 \(x^4y^2\) 与 \(x^5y\) 的系数差。第 7 节将证明只有上面一个多余词，所以原覆盖数为 \(21\)。
+
+\subsubsection{6.3　为什么 Theorem 6.18 的证明在这里失效}\label{ux4e3aux4ec0ux4e48-theorem-6.18-ux7684ux8bc1ux660eux5728ux8fd9ux91ccux5931ux6548}
+
+取置换 \((1,3,2,4)\) 和钩块 \(\{2,5\},\{3,4,6\},\varnothing,\{1\}\)。端点词为 \(122\)，允许缓冲 \(1\)。原规则选中 \(3\)。按 Definition 6.14 移出后得到 \(5\,2\mid6\,4\mid3\mid1\)。虽然每个顶点的秩没有变化，但新相邻的 \(3,1\) 同秩且递减，尾部出现了下降。故切换没有留在规定集合内。第 25 页从秩不变推到尾部没有下降时，遗漏了同秩时须按标号比较这一点。相应的两个隧道词为 \[
+ 5\,2\mid6\,3\,4\mid\varnothing\mid1
+ \quad\xrightarrow{\gamma}\quad
+ 5\,2\mid6\,4\mid3\mid1 .
+\]
+
+\subsubsection{6.4　独立复算第 6.18 定理的符号和}\label{ux72ecux7acbux590dux7b97ux7b2c-6.18-ux5b9aux7406ux7684ux7b26ux53f7ux548c}
+
+按 BCC Definition 2.2 直接分割图形。每行至多从最右格开始一条钩，只许向左或向下。保留恰好覆盖全部格子的分割。所得 8 种分割各遍历 \(6!\) 个隧道词。依次要求钩内下降、端点词满足 \(\sigma\)-格词条件且第二钩以下无下降，最后按Definition 6.13 区分 \(\mathcal C\) 和保留项。下表中的置换用单行记法。
+
+\begin{longtable}[]{@{}llrr@{}}
+\toprule\noalign{}
+类别 & 置换 & 项数 & 符号和 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\mathcal C\) & \(1234\) & 15 & \(15\) \\
+\(\mathcal C\) & \(1324\) & 18 & \(-18\) \\
+\(\mathcal C\) & \(1423\) & 2 & \(2\) \\
+保留项 & \(1234\) & 21 & \(21\) \\
+\end{longtable}
+
+\(\mathcal C\) 的符号和为 \(15-18+2=-1\)。前两批被消去的项各自符号和均为 \(0\)，总和为 \(21-1=20\)。原集合中正负项不等，保留该集合就无法构造无不动点的反号对合。第 5 节改变了候选集和切换方式，给出了独立的修复。
+
+\endgroup
+
+\clearpage
+
+\subsection{7　反例的必要结构与充分构造}\label{ux53cdux4f8bux7684ux5fc5ux8981ux7ed3ux6784ux4e0eux5145ux5206ux6784ux9020}
+
+假设一个词通过原规则却没有通过修正规则。设 \(t\in B\) 是旧获选点，\(v\in D\setminus Z\) 是新获选点。沿用引理 2 的 \(u,w\)。不借助线性扩张也能推出 \(r(u)=r(v)=2\)、\(u<v\)、\(r(w)=1\)。由于 \(w\) 是 I 类，\(t,v\) 也必须是 I 类，且
+
+\[
+ u<v<t\le w.
+\]
+
+\(v\) 不是孤点，因为它的秩是 \(2\) 且在 \(D\) 中。因此 \(H_v\) 的相应奇阶路从 \(v\) 开始至少有三点，写作 \(v-x-y-\cdots\)，其中 \(x\in A\)、\(y\in B\)。删去 \(v\) 后，该分支是偶阶路。\(t\) 在另一条奇阶路上贡献一个 \(2\)。由于格词条件，前面已有一条奇阶路贡献 \(1\)，令其较小端点为 \(z\in A\)。
+
+\subsubsection{7.1　六个点上只有两种可能}\label{ux516dux4e2aux70b9ux4e0aux53eaux6709ux4e24ux79cdux53efux80fd}
+
+\(w\) 与 \(A\) 无边，亦与 \(B\) 中其他点无边，故与 \(x,y,z\) 无边。\(v\) 与 \(u,w,z,y\) 均无边。\(z\) 与 \(x,y\) 分属不同分支。又 \(r(y)=2\)，故 \(u\) 与 \(y\) 无边，否则 \(r(u)\ge3\)。若 \(u\) 与 \(x\) 相邻，则 \(x\) 和三片叶子 \(u,v,y\) 构成诱导爪。故在六个互异顶点上，必有边 \(vx,xy,uw\)，唯一可选的边为 \(uz\)。
+
+所以 \(b\ge2\)（\(t\ne y\)），\(k\ge2\)（\(u,v\) 均在尾部），而且必含诱导 \(P_3\sqcup P_2\sqcup K_1\) 或 \(P_3\sqcup P_3\)。在第 6 节的六点图中，\(x=5,z=2\)，由数值不等式得 \(u=1,w=t=4,v=3,y=6\)，故多余词唯一。六点反例必不连通。对于连通性，取顺序 \(3,5,6,7,4,1,2\) 的七点路，只让相邻点不可比，其余依序可比。词 \(5\,2\mid6\,4\mid1\mid3\mid7\) 仍给出同样的差异。
+
+\subsubsection{7.2　两个反向构造}\label{ux4e24ux4e2aux53cdux5411ux6784ux9020}
+
+若固定图含上述任一诱导子图，将 \(u,z,v,w,x,y\) 依次标为 \(1,2,3,4,5,6\)，其余点取较大标号。取前两块 \(\{2,5\},\{4,6\}\)，尾部先写 \(1,3\) 再写其余点，按所得定向重排成递增键。额外的秩 \(1\) 点均在 \(1\) 前，与 \(B\) 及 \(1,3\) 无边，且标号较大。\(1\) 仍为首个阻断点，\(3\) 仍是更优候选。
+
+若固定形状且 \(b,k\ge2\)，在第 6 节的图外添孤点，分别给 \(A,B,T\) 补 \(a-2,b-2,k-2\) 点，依次赋予递增的大标号。格词在 \(12\) 后追加 \(1^{a-2}2^{b-2}\)，上述差异不变。偏序可将新点作为更大的链添入。定理 3 得证。
+
+\clearpage
+
+\subsection{8　附加结果：第 29 页脚注 3 的双射}\label{ux9644ux52a0ux7ed3ux679cux7b2c-29-ux9875ux811aux6ce8-3-ux7684ux53ccux5c04}
+
+对任意有限偏序 \(P\)，令 \(G=\operatorname{Inc}(P)\)。对每个 \(K\subseteq[n-1]\)，下述算法在 \(P\) 下降集为 \(K\) 和 CG 下降集为 \(K\) 的排列之间给出双射，且保留由排列诱导的每条边的方向。此处不要求 \((3+1)\)-free，也不限制数值标号。约定 \(i\) 是 \(P\) 下降指 \(w_{i+1}<_P w_i\)。
+
+\subsubsection{8.1　把两种下降都看成普通全序下降}\label{ux628aux4e24ux79cdux4e0bux964dux90fdux770bux6210ux666eux901aux5168ux5e8fux4e0bux964d}
+
+固定排列的边定向，仍从后指向前。令 \(x<_Q y\) 当且仅当存在从 \(y\) 到 \(x\) 的非空有向路。诱导这一定向的所有词恰为 \(Q\) 的线性扩张。
+
+第一种全序 \(L_C\) 是按 CG 键递增排列。第二种全序 \(L_P\) 对 \(Q\) 可比的点遵从 \(Q\)，对 \(Q\) 不可比的点遵从 \(P\)。后一种比较有定义，因为 \(Q\) 不可比的点没有边，必在 \(P\) 中可比。
+
+证明 \(L_P\) 传递只须排除三角循环。含至少两条 \(Q\) 比较的循环由传递性排除，全部来自 \(P\) 也不可能。若只有一条 \(Q\) 比较，则可写为 \(x<_Q z\)、\(z<_P y<_P x\)，其中 \(y\) 与 \(x,z\) 在 \(Q\) 中均不可比。取从 \(z\) 到 \(x\) 的有向路。路上各点都与 \(y\) 在 \(Q\) 中不可比，否则 \(y\) 会与至少一个端点在 \(Q\) 中可比。因而沿路各点都和 \(y\) 在 \(P\) 中可比。相邻点是 \(G\) 的邻点，不可能从 \(y\) 的下方直接跳到上方，矛盾。
+
+在 \(Q\) 的线性扩张里，相邻的两个 \(Q\) 可比点必由一条边直接连接，否则路的中间点必须夹在两者之间。因此该相邻对既非 \(P\) 下降，也非 \(L_P\) 下降。其余相邻对的 \(P\) 比较和 \(L_P\) 比较相同。故 \(P\) 下降集就是 \(L_P\) 下降集。\(L_P\) 亦可由第 1.3 节的贪心算法求出，因为当前所有可选点在 \(Q\) 中两两不可比。
+
+\subsubsection{8.2　同时更新比较顺序和排列}\label{ux540cux65f6ux66f4ux65b0ux6bd4ux8f83ux987aux5e8fux548cux6392ux5217}
+
+依 \(L_C\) 顺序逐个将目标元素在当前全序中向左交换至正确位置，把 \(L_P\) 变成 \(L_C\)。每次只交换相邻的两个 \(Q\) 不可比点。若它们在当前排列中也相邻，就同时交换排列中的这两点，否则保持排列不变。
+
+每步仍是 \(Q\) 的线性扩张。全序中只有这对点的相对大小改变，若排列中相邻，则两处同时交换，下降位置不变。与任何第三点的比较都不变。按相反顺序执行同一串交换即可求逆。因为定向未变，逆向可以只由输出重建整串交换。
+
+\clearpage
+
+\subsection{9　复核记录和使用说明}\label{ux590dux6838ux8bb0ux5f55ux548cux4f7fux7528ux8bf4ux660e}
+
+\subsubsection{9.1　直接双射的穷举检查}\label{ux76f4ux63a5ux53ccux5c04ux7684ux7a77ux4e3eux68c0ux67e5}
+
+枚举 \([n]\) 上所有可能的正向有序对集合，保留传递的严格偏序并过滤诱导爪。对每个偏序检查 \(\lambda=(a,b,1^k)\) 的全部合法形状和所有排列。分别按定义独立生成表和覆盖，检查两种恢复顺序、两种候选规则、两复合均为恒等。不同线性扩张对应的标号偏序没有按同构去重。
+
+\begin{longtable}[]{@{}rrrrr@{}}
+\toprule\noalign{}
+阶数 & 自然标号偏序 & 偏序与形状对 & 表数 & 确实交换的表数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 2 & 2 & 3 & 0 \\
+3 & 7 & 14 & 32 & 2 \\
+4 & 36 & 144 & 537 & 53 \\
+5 & 247 & 1,482 & 14,283 & 1,471 \\
+6 & 2,166 & 19,494 & 602,389 & 56,548 \\
+合计 & 2,458 & 21,136 & 617,244 & 58,074 \\
+\end{longtable}
+
+脚注 3 的算法另在阶数 \(2\) 至 \(5\) 的全部自然标号偏序上检查了 \(43,846\) 个偏序与排列对，包含有诱导爪者。第 5 节的转移还在这四阶的全部自然标号 \((3+1)\)-free 偏序上改用反序标号，检查了 \(37,655\) 个带符号状态。程序对第 6 节反例及七阶连通反例另作了非自然标号检查。
+
+\subsubsection{9.2　复现方法}\label{ux590dux73b0ux65b9ux6cd5}
+
+\begin{itemize}
+\item
+  \(\texttt{signed\_audit.py}\) 实现第 6.4 节的几何枚举，输出 \(\texttt{signed\_words.csv}\)，含 \(\mathcal C\) 的 35 项及另外保留的 21 项。符号按钩向下移动的总步数计算。
+\item
+  \(\texttt{six\_vertices.py}\) 单独按原定义枚举全部 \(720\) 个排列，列出六点反例的两份完整清单，不调用本文的双射或修正规则。
+\item
+  \(\texttt{problem71.py}\) 中的 \(\texttt{forward}\) 和 \(\texttt{backward}\) 实现第 4 节，输入和输出是行读词或隧道词。\(\texttt{bridge}\) 实现任意标号下与修正集合的双射。\(\texttt{descent\_map}\) 对应脚注 3。
+\item
+  \(\texttt{enumerate71.py}\) 和 \(\texttt{extra\_checks.py}\) 用于复核上表和补充结果。脚本只需 Python 标准库。详见 README。
+\end{itemize}
+
+这里没有将某一次程序运行当作全称命题的证明，也没有进行 Lean 形式化。标号障碍影响的是 BCC v1 原计数集合，不能据此否定两长行 Schur 系数的非负性。
+
+\subsubsection{原始文献}\label{ux539fux59cbux6587ux732e}
+
+{[}1{]} M. Bayer, B. A. Castellano, K. Celano. \href{https://arxiv.org/abs/2612.27462v1}{Some positive Schur coefficients of claw-free graphs}. 2026. 参见 Theorem 1.1，Definitions 6.13--6.14，Theorem 6.18 和 Problem 7.1。
+
+{[}2{]} V. Gasharov. \href{https://fpsac-archive.github.io/FPSAC94/ARTICLES/24Gasharov.pdf}{Incomparability graphs of (3+1)-free posets are s-positive}. FPSAC 1994，特别是第 213 至 215 页的 \(P\)-表定义和 Theorem 3 的证明。
+\end{document}

@@ -1,0 +1,6 @@
+n, posets, shapes with multiplicity, tableaux, exchanges
+2 2 2 3 0
+3 7 14 32 2
+4 36 144 537 53
+5 247 1482 14283 1471
+6 2166 19494 602389 56548

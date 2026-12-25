@@ -1,0 +1,490 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\definecolor{navy}{HTML}{193D56}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HC}{\widehat{\mathcal H}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\sink}{\operatorname{sink}}
+\newcommand{\Inc}{\operatorname{Inc}}
+\newcommand{\word}{\operatorname{word}}
+\newcommand{\Des}{\operatorname{Des}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}Chromatic symmetric functions}
+\fancyhead[R]{\small\sffamily\color{teal}Problem 7.1 \quad / \quad Research draft}
+\fancyfoot[L]{\small\sffamily\color{teal}25 December 2026}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\begin{document}
+{\LARGE\sffamily\bfseries\color{navy} A labelling obstruction and a bijection for\\[3pt]
+two long rows in claw-free graphs\par}
+\medskip
+{\small\sffamily Independent note on Bayer--Castellano--Celano, arXiv:2612.27462v1}
+\medskip
+
+\textbf{Abstract.}
+For a six-vertex graph and shape $(2,2,1,1)$ we find 21 coverings in
+Theorem 1.1 of \cite{BCC}, whereas the Schur coefficient is 20.
+A switch in Theorem 6.18 can create a descent between equal ranks.
+Using all sinks after removal of the first block gives a corrected
+nonnegative formula for every claw-free graph. For a naturally labelled
+$(3+1)$-free poset we give a direct answer to Problem 7.1 by changing
+at most one entry of the second row as a set. We also give a transport
+algorithm, characterize the obstructions, and address footnote 3.
+
+\section{Two rules for the same words}
+All references to numbered statements of BCC concern v1 only. Let $G$ be a
+finite simple claw-free graph with distinct numerical labels. Fix
+$\lambda=(a,b,1^k)$ with $a\ge b\ge1$, $k\ge0$ and $a+b+k=|V(G)|$.
+Write $X_G$ for the sum of the monomial weights of its proper colourings.
+Write each permutation of its vertices as $A\mid B\mid T$ with lengths
+$a,b,k$, identifying blocks with their underlying sets when appropriate.
+The identity covering consists of horizontal hooks, read from right to
+left, top to bottom. Each letter of $T$ forms a separate hook.
+
+Orient every edge from the later letter to the earlier letter. Define
+\[
+ r(x)=1+\max(\{r(y):x\to y\}\cup\{0\}),\qquad \kappa(x)=(r(x),x).
+\]
+Here $r$ is the longest subsequence length in BCC Definition 3.1, by
+conditioning on the penultimate letter. A CG-descent is a strict decrease
+of the lexicographic key $\kappa$. Require decreasing keys within $A$
+and within $B$, and increasing keys within $T$. Neither boundary is tested.
+Both $A$ and $B$ are independent, since rank increases along an edge
+in reading order.
+
+For any two disjoint independent sets $A,B$, the bipartite graph
+$G[A\cup B]$ has maximum degree at most two. Its components are paths and
+even cycles. On each odd-order path take the smaller endpoint, counting a
+singleton as its own endpoint. Sort these representatives by label, writing
+$1$ for membership in $A$ and $2$ for membership in $B$. Let $W(A,B)$
+denote this word. It is $j$-ballot if every prefix has
+$\#2-\#1\le j$. Require $W(A,B)$ to be $0$-ballot.
+
+Let $O$ be the orientation after deleting $A$, and $D=\sink(O)$
+the vertices with no outgoing edge. Let $Z$ be $B$ together with the
+longest initial segment of $T$ whose union with $B$ is independent.
+Then $B\subseteq Z\subseteq D$, since every earlier neighbour outside
+$A$ would break independence.
+
+\newpage
+For each candidate $v$ use $H_v=G[A\cup B\cup\{v\}]$. Assign priority
+I to a smaller endpoint of an odd-order path in $H_v$, II to an endpoint
+of an even-order path, and III otherwise. Select the smallest label in
+the first nonempty class. Require the selected vertex to lie in $B$.
+The two rules differ only in the candidate set.
+\[
+\begin{array}{lll}
+\toprule
+\text{Set of words}&\text{Candidates}&\text{Rule}\\\midrule
+\HH& Z & \text{BCC Definition 6.13 and Theorem 1.1}\\
+\HC& D & \text{all sinks after deleting } A\\\bottomrule
+\end{array}
+\]
+Write $s_B$ for the winner from $D$. Since a winner in $B$ remains a
+winner in $Z$, we always have $\HC\subseteq\HH$.
+
+\section{A six-vertex example and the failed switch}
+Use $V=[6]$, $E=\{14,35,56\}$ and $\lambda=(2,2,1,1)$.
+The order $2,1,4,3,5,6$ defines a poset $P$ by declaring all pairs
+comparable in that order except those three edges. The exceptions are
+consecutive pairs, so transitivity holds. Its incomparability graph is
+$K_1\sqcup P_2\sqcup P_3$. It is claw-free, equivalently $P$ is
+$(3+1)$-free. We retain the displayed numerical labels.
+
+Consider the following word, with ranks underneath.
+\[
+ \begin{array}{cc|cc|c|c}5&2&6&4&1&3\\1&1&2&1&2&2\end{array}
+\]
+All required key comparisons hold. The first two blocks induce $56$ and
+two singletons, giving $W=12$. The edge $14$ stops the prefix immediately,
+so $Z=\{4,6\}$. Vertex 4 wins as a singleton. In contrast,
+$D=\{3,4,6\}$, and 3 is the smaller endpoint of $3-5-6$ in $H_3$.
+It beats 4 and is outside $B$. This word belongs to $\HH\setminus\HC$.
+
+\paragraph{Where the switch fails.}
+In BCC Definition 6.14 take $\sigma=1324$ (one-line notation) and
+the four hooks on the left below. Their lengths are $(2,3,0,1)$.
+\[
+ 52\mid634\mid\varnothing\mid1
+ \ \xrightarrow{\ \gamma\ }\ 52\mid64\mid3\mid1 .
+\]
+On the left the ranks are $11\mid221\mid\varnothing\mid2$.
+The endpoint word $122$ is $1$-ballot, the tail has length one, and
+$h_2^+=\{3,4,6\}$. The winner is 3 and $\sigma(2)=3$, giving an element
+of $\mathcal C_2$. The switch must leave 1 in place since it is outside
+$h_2^+$. On the right the new adjacent keys $(2,3),(2,1)$ give a descent
+below the second hook. Thus the image is outside $\mathcal C$. In the proof
+of Theorem 6.18 on page 25, rank invariance alone does not imply that the
+new boundary is free of CG-descents.
+
+\newpage
+\paragraph{Exact counts.}
+By multiplicativity and the three small path expansions,
+$X_G=2e_2^2e_1^2+6e_3e_2e_1$. Apply the usual involution $\omega$ and
+specialize to two variables. In degree six the difference of the
+coefficients of $x^4y^2$ and $x^5y$ extracts the coefficient of
+$s_{(4,2)}$, since $s_{(p,q)}(x,y)=\sum_{i=q}^p x^iy^{p+q-i}$.
+Consequently
+\[
+ [s_{(2,2,1,1)}]X_G=[s_{(4,2)}](2h_2^2h_1^2+6h_3h_2h_1)
+ =2(8-4)+6(5-3)=20.
+\]
+The next sections prove $|\HC|=20$ and that the displayed excess word is
+unique, without enumeration. The tableau count is also 20 by \cite{G}.
+As a separate check, \texttt{signed\_audit.py} tiles the shape directly
+by left/down hooks starting at row ends. It enumerates eight tilings and
+$6!$ fillings each. It tests the hook descents, the buffered endpoint test,
+the tail and finally BCC's prefix rule. Here are the terms after the
+first two cancellations.
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Group}&\sigma&\text{Count}&\text{Signed total}\\\midrule
+\mathcal C&1234&15&15\\
+\mathcal C&1324&18&-18\\
+\mathcal C&1423&2&2\\
+\text{Surviving words}&1234&21&21\\\bottomrule
+\end{array}
+\]
+The two earlier groups have signed sums zero. The sum on $\mathcal C$
+is $-1$, explaining the discrepancy $21-1=20$. The signed rows are in
+\texttt{signed\_words.csv}. We next give a new cancellation.
+
+\section{A corrected count for all claw-free graphs}
+\begin{thm}\label{t:all}
+For every labelling of every claw-free graph, $[s_\lambda]X_G=|\HC|$.
+\end{thm}
+
+Fix $A$ and an acyclic orientation $O$ of $G-A$. Any $B\subseteq D$
+specifies a unique word with the required key comparisons. Direct edges
+meeting $A$ towards $A$, sort each of $A,B$ by decreasing key and all
+remaining vertices by increasing key. This realizes the same orientation
+because $A$ and then $B$ are sets of sinks and each remaining edge points
+from higher rank to lower rank. This construction is inverse to reading
+off $A,B,O$.
+
+\begin{lem}\label{l:toggle}
+For nonempty $D$, toggling membership of $s_B$ in $B$ preserves the winner
+and its priority class.
+\end{lem}
+\begin{proof}
+Work in $K=G[A\cup D]$. A candidate has the same degree in $H_v$ as
+in $K$. Thus only $D$-endpoints can have priority I or II.
+A singleton in $D$ has class I. The unique $D$-endpoint on a path with
+ends on opposite sides has class II, even if the path is cut short.
+
+\newpage
+On a path with two distinct $D$-endpoints $u<v$, the best local candidate
+is always $u$. It has class I exactly when all other $D$-vertices of that
+path belong to $B$. Otherwise the first missing vertex cuts its component
+at an $A$-vertex, making $u$ class II. The larger endpoint can never have
+class I. Thus this local choice and its class are independent of the
+membership of $u$. Other components are unchanged. If no $D$-endpoint
+exists the winner is always $\min D$ in class III.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:all}]
+Expand Jacobi--Trudi along the first two rows. Column 1 vanishes below
+them, so the chosen pair is $1,j+2$. The complementary minor is block
+upper triangular with a unit upper triangular block of size $j$ and a
+Jacobi--Trudi block for $(1^{k-j})$. Hence
+\[
+ s_\lambda=\sum_{j=0}^k(-1)^j
+ (h_a h_{b+j}-h_{a+j+1}h_{b-1})e_{k-j}.
+\]
+In the Hall pairing with $X_G$, two complete functions prescribe two
+ordered disjoint independent sets $A,B$ of the specified sizes.
+The elementary factor counts acyclic orientations $R$ on their complement.
+Indeed the analogous statement with only complete functions follows by
+monomial duality. The recurrence
+$e_r=\sum_{i=1}^r(-1)^{i-1}h_i e_{r-i}$ then implements inclusion--exclusion
+over nonempty prescribed subsets of sinks. Such a subset is independent,
+incident edges point into it, and the remaining orientation is arbitrary
+acyclic. The empty graph has count one.
+
+Thus use states $(A,B,R)$ in two types at each $j$:
+\[
+\begin{array}{crrc}
+\toprule
+\text{Type}& |A|&|B|&\text{Sign}\\\midrule
+0&a&b+j&(-1)^j\\
+1&a+j+1&b-1&(-1)^{j+1}\\\bottomrule
+\end{array}
+\]
+For type 0 stop when the running difference $\#2-\#1$ first hits $j+1$.
+For type 1 stop at the first hit of $-j-1$, which exists since the final
+difference is $b-a-j-2$. If a hit occurs, interchange both colours on
+every odd path represented in that prefix. This changes types while
+preserving $j$ and $R$. It negates the initial running differences,
+so the inverse stops at exactly the same position.
+
+The remaining states have type 0 and are $j$-ballot. Extend $R$ to $O$ on
+$G-A$ by directing edges into $B$. If $j=0$ and $s_B\in B$, fix the state.
+Otherwise toggle $s_B$ to obtain $B'$, put $j'=|B'|-b$ and restrict $O$
+to the new complement to obtain $R'$. Re-extension recovers $O$ since
+$B'\subseteq D$. Adding requires $j<k$, while deletion requires $j>0$.
+
+For class I, insertion puts one $2$ into the endpoint word since the
+old component is an even path or empty. This preserves the enlarged
+buffer. Deletion removes the first $2$, since each representative
+contributing a $2$ competes in class I. Earlier prefixes have no $2$,
+and later ones lose one $2$, so the reduced buffer suffices.
+In classes II and III there is no $2$ before or after the switch by
+Lemma~\ref{l:toggle}. Consequently the second operation stays in the
+remaining states, reverses signs and inverts itself. Its fixed states
+are positive and correspond exactly to $\HC$ under word reconstruction.
+\end{proof}
+
+\section{A direct bijection for natural labels}
+Let $G=\Inc(P)$ with $P$ a $(3+1)$-free poset. An induced claw would
+give a three-chain of leaves and an incomparable centre, and conversely.
+Assume until the end of this section that $x<_P y$ implies $x<y$.
+An independent set is a chain. A $P$-tableau uses each vertex once,
+increases strictly in $P$ along rows, and never has a lower entry
+strictly smaller in $P$ than the entry directly above it.
+
+\begin{thm}\label{t:direct}
+With natural labels, $\TT_P(\lambda)$ is in explicit bijection with $\HH$.
+The map preserves the first row set and the whole orientation, comparing
+the left-to-right tableau row word to the right-to-left tunnel word.
+It exchanges at most one vertex of the second row with a tail vertex.
+\end{thm}
+
+\paragraph{The two candidate sets agree on the winner.}
+Suppose $v\in D\setminus Z$. Let $u$ be the first blocked tail letter,
+and $w\in Z$ a neighbour of $u$. The letter $u$ precedes $v$, since
+$u$ is not a sink in $O$. The tail keys increase, and all earlier
+neighbours of $v$ lie in $A$. Hence
+\[
+ 2\le r(u)\le r(v)\le 2,\qquad u<v,\quad r(w)=1.
+\]
+In particular $uv$ and $vw$ are nonedges. If $v<w$, natural labels
+give $u<_P v<_P w$, contradicting $uw\in E$. Thus $w<v$.
+As $w$ is isolated in $H_w$, it beats $v$ in priority. No additional
+candidate can win, and $\HH=\HC$.
+
+\begin{lem}\label{l:ballot}
+With chain orders $A=(x_1,\ldots,x_a)$ and
+$B=(y_1,\ldots,y_{b+j})$, the word $W(A,B)$ is $j$-ballot if and only if
+$y_{j+t}\not<_P x_t$ for $1\le t\le b$.
+\end{lem}
+\begin{proof}
+Distinct components of $G[A\cup B]$ are totally ordered as blocks in $P$.
+Indeed a vertex outside a component but in $A\cup B$ is comparable
+to every vertex of the component. Its comparisons along each edge must
+agree, by transitivity. Propagating in both components proves the claim.
+The endpoint order therefore follows the block order. Each component
+contributes $0$ or $\pm1$ to $|B|-|A|$, exactly as encoded by $W$.
+A failing block prefix with $u$ vertices of $A$ has at least $u+j+1$
+vertices of $B$. Thus $u<b$ and $y_{u+j+1}<_P x_{u+1}$.
+
+Conversely, assume the prefix inequalities. Allow $j$ dummy positions.
+Match an even component perfectly, and match an odd path leaving only
+one endpoint of its majority side. Process components in order, saving
+any spare $A$ vertex. Assign a spare $B$ vertex to an earlier saved
+$A$ vertex or a dummy. The prefix inequalities guarantee enough space.
+Every real partner of a $B$ vertex is either incomparable to it or
+strictly below it. If $y_{j+t}<_P x_t$, the first $j+t$ vertices of $B$
+must use only the dummies and the first $t-1$ vertices of $A$, impossible.
+\end{proof}
+
+\paragraph{Reconstructing a tableau.}
+Sort both rows increasingly in $P$. On $O-B$ repeatedly output and
+delete the $P$-least current sink. The sinks form a chain.
+A next letter strictly smaller in $P$ would have been available earlier
+because the two letters are nonadjacent. Hence the tail has no $P$-descent.
+For uniqueness, suppose a reading realizing the orientation skips the
+least available sink $z$. Until $z$ is read, every intervening letter
+is comparable in $P$ to $z$, since a neighbour must follow $z$.
+The first such letter exceeds $z$. Passing from above $z$ to below $z$
+or to $z$ itself forces a $P$-descent.
+
+Put $m=\min D$. The seam between row two and the tail is valid exactly
+when $m\in B$. If $m\notin B$, it is still available, so the first tail
+letter is at most $m$ in $P$ and strictly below $y_1$. Conversely, a
+first tail letter strictly below $y_1$ is below all of $B$. It was
+already a sink before deleting $B$, excluding $m$ from $B$.
+For empty tail we have $D=B$.
+
+\paragraph{Toggling the minimum.}
+Toggling $m$ also preserves $s_B$ and its class. To see this, consider
+consecutive $D$-vertices along a path of $K$ sharing a neighbour in $A$.
+Any intervening vertex in the chain $D$ is incomparable with that neighbour
+by transitivity, giving a claw. Hence consecutive $D$-vertices along the
+path are consecutive in the chain. They run monotonically, so $m$,
+if on a path with both ends in $D$, is its smaller endpoint.
+The component argument in Lemma~\ref{l:toggle} now applies. On every
+other component the local best priority is independent of the membership
+of internal vertices.
+
+\begin{proof}[Proof of Theorem~\ref{t:direct}]
+Fix $A,O$ and apply the following operation to the second row set:
+\[
+ F(B)=\begin{cases}
+ B & \text{if }m,s_B\text{ have the same membership in } B,\\
+ B\mathbin{\triangle}\{m,s_B\}&\text{otherwise}.
+ \end{cases}
+\]
+When exchanging, first toggle the winner and then the minimum.
+Both toggles preserve the winner, so $F^2$ is the identity.
+
+For a tableau, $m\in B$ and $W(A,B)$ is ballot. Exchanging replaces $m$
+by a larger chain element, so no second-row entry decreases after sorting.
+Lemma~\ref{l:ballot} preserves ballotness. The resulting set contains its
+winner, so reconstruct the tunnel word by the key order.
+
+Conversely a legal covering gives a ballot set $C$ containing its winner.
+If it contains $m$, leave it unchanged. Otherwise add $m$ first.
+It comes first in the chain, so Lemma~\ref{l:ballot} gives a $1$-ballot set.
+Its winner remains $s_C\in C$. Deleting this winner restores the
+$0$-ballot condition by the deletion argument in Theorem~\ref{t:all}.
+We obtain $F(C)$ containing $m$. Reconstruct the tableau as above.
+The two readings determine the same orientation and are individually
+unique, proving the two maps inverse.
+\end{proof}
+
+\paragraph{Examples.}
+In BCC Figure 16 the tableau has row word $13\mid25\mid4$. Here
+$D=B=\{2,5\}$. Reordering gives $31\mid25\mid4$, with ranks
+$11\mid21\mid2$. On the standard path $1-2-\cdots-6$ take
+$i<_P j$ iff $i+1<j$. The map sends $13\mid24\mid6\mid5$ to
+$31\mid46\mid2\mid5$, since $D=\{2,4,6\}$ and the isolated vertex 6
+wins. Both examples use the stated reading conventions.
+
+\section{Transport and the exact obstruction}
+For arbitrary numerical labels, choose any linear extension $L_0$ of $P$.
+Retain the physical vertices and compare them first in $L_0$, then
+in the target order $L$. Each order gives an involution $J$ on the
+same finite signed states in Theorem~\ref{t:all}. Use the direct bijection
+for $L_0$, then start at the resulting fixed state of $J_{L_0}$. Alternate
+$J_L,J_{L_0},J_L,\ldots$ until reaching a fixed state of $J_L$ and decode
+using $L$.
+
+Indeed, draw the nontrivial pairs of each involution in its own colour.
+A common fixed state requires no steps. Otherwise we start at an endpoint
+of a finite alternating path. The other endpoint must be positive too,
+so the path has even length and ends at a fixed state of $J_L$.
+Reversing the path gives the inverse. Thus for every labelling
+\[
+ \TT_P(\lambda)\longleftrightarrow\HC\subseteq\HH.
+\]
+In particular an excess word rules out any bijection onto the entire
+original set. If there is none, transport itself gives such a bijection.
+
+\begin{thm}\label{t:obs}
+For fixed shape equality holds for all $(3+1)$-free posets and all
+labellings exactly when $b=1$ or $k\le1$. For a fixed incomparability
+graph of such a poset, equality holds for every shape and labelling
+exactly when neither $P_3\sqcup P_2\sqcup K_1$ nor $2P_3$ is induced.
+Here $P_i$ is a path on $i$ vertices.
+\end{thm}
+\begin{proof}
+Take a word in $\HH\setminus\HC$. Its old winner $t$ is in $B$.
+The new one $v$ must be in $D\setminus Z$. Use the first blocked $u$
+and its neighbour $w$ as above. The rank argument still gives
+$r(u)=r(v)=2$, $u<v$ and $r(w)=1$. The isolated candidate $w$ has
+class I, so both winners have class I and
+\[
+ u<v<t\le w .
+\]
+Vertex $v$ has a neighbour in $A$ by its rank. Its odd path in $H_v$
+begins $v-x-y$ with $x\in A$ and $y\in B$. Removing $v$ leaves an even
+path. Thus $t$ represents a different component of $G[A\cup B]$
+contributing a $2$. The ballot condition supplies an earlier component
+contributing a $1$, with representative $z\in A$. In particular $t\ne y$,
+so $b\ge2$, and $u,v$ in the tail force $k\ge2$.
+
+On the six distinct vertices $u,w,v,x,y,z$, the edges $uw,vx,xy$ are
+forced. Vertex $w$ has no neighbours in $A$ or among the other sinks.
+Vertex $v$ has only $x$ in $A$ as a neighbour and misses $u$ by rank.
+Vertex $z$ is in a different component from $x,y$. The rank of $y$ is 2,
+so $uy$ is absent. An edge $ux$ would make $x$ the centre of a claw
+with leaves $u,v,y$. This leaves exactly one optional edge $uz$.
+
+Conversely, given either induced graph, name its vertices as above
+and label $u,z,v,w,x,y$ by $1,2,3,4,5,6$, respectively. Use larger
+labels for the rest. Start with $52\mid64\mid1\mid3$ followed by the
+remaining vertices in any order, then sort the tail by increasing
+key for this orientation. Extra rank-one vertices precede 1 but have
+no edges to the original six and have larger labels. All other extra
+vertices follow 3. The first block of the tail that obstructs extension
+is still the letter 1. The prefix winner is 4 while 3 beats it among
+all sinks. This proves the fixed-graph assertion.
+
+For any shape with $b,k\ge2$, add isolated vertices to the six-vertex
+example, allotting $a-2,b-2,k-2$ successively larger labels to the
+three blocks. Extend the poset by a chain above it. After key sorting,
+the endpoint word becomes $12\,1^{a-2}2^{b-2}$, and the same two winners
+persist. This proves the shape assertion.
+\end{proof}
+
+In the six-vertex example the necessary pattern forces $x=5,z=2$.
+Then $u<v<t\le w$ forces $u=1,w=t=4,v=3,y=6$, proving uniqueness.
+Every six-vertex obstruction is disconnected. A connected example is
+the path in order $3,5,6,7,4,1,2$, with just its adjacent pairs incomparable
+and the other pairs ordered along the path. Its word
+$52\mid64\mid1\mid3\mid7$ has the same obstruction. Thus the smallest
+orders are six in general and seven for connected graphs.
+
+\newpage
+\section{A separate descent bijection for footnote 3}
+Here $P$ is any finite poset with arbitrary labels. Fix the orientation
+defined by a permutation. Put $x<_Q y$ when a nonempty directed path
+runs from $y$ to $x$. The words inducing this orientation are precisely
+the linear extensions of $Q$. Let $L_C$ sort by increasing CG key.
+Let $L_P$ follow $Q$ on comparable pairs and follow $P$ on $Q$-incomparable
+pairs. Such pairs have no edge and hence are comparable in $P$.
+
+To show $L_P$ is a total order, exclude directed triangles. Two or more
+$Q$ comparisons contradict transitivity of $Q$, and three $P$ comparisons
+are impossible. The remaining case has $x<_Q z$ and $z<_P y<_P x$,
+where $y$ is $Q$-incomparable with both endpoints. All vertices of a
+directed path from $z$ to $x$ must be $Q$-incomparable with $y$, hence
+$P$-comparable with $y$. Along the path it is impossible to pass from
+below $y$ to above $y$ in $P$, as adjacent vertices are incomparable in $P$.
+
+In a linear extension adjacent $Q$-comparable vertices must be joined
+by an edge, since internal path vertices would have to intervene.
+Such a pair gives neither a $P$-descent nor an $L_P$-descent. On all
+other adjacent pairs the comparisons agree. Thus $\Des_P=\Des_{L_P}$
+on these words, and CG-descents are exactly $L_C$-descents.
+
+Move the letters of $L_C$ one at a time from left to right into their
+target positions in $L_P$, by adjacent swaps. Each swap involves
+$Q$-incomparable vertices. When these vertices are also adjacent in the
+current word, swap them there too. Otherwise leave the word unchanged.
+Every step preserves the orientation and all descent positions relative
+to the updated order. Indeed comparisons with every third letter stay
+unchanged, and a tested pair reverses in both orders simultaneously.
+The output determines the orientation, hence the swap list, so traversing
+it backwards gives the inverse requested in footnote 3.
+
+\paragraph{Verification and status.}
+The accompanying standard-library Python scripts check both compositions
+on 617,244 tableaux across 2,458 naturally labelled $(3+1)$-free posets
+of orders two through six. Of these tableaux, 58,074 require an exchange.
+The descent check covers 43,846 pairs of naturally labelled posets and
+permutations through order five, starting at order two, allowing induced
+claws. The transport check uses reversed labels on all naturally labelled
+$(3+1)$-free posets in this latter range and tests 37,655 signed states.
+
+ This independent research draft used generative AI for
+mathematical exploration, writing and verification code. The arguments
+have not undergone peer review or formal proof verification.
+
+\begin{thebibliography}{2}
+\bibitem{BCC} M. Bayer, B. A. Castellano and K. Celano.
+\emph{Some positive Schur coefficients of claw-free graphs}.
+\href{https://arxiv.org/abs/2612.27462v1}{arXiv:2612.27462v1} (2026).
+See pp.~2, 22--25, 28--29.
+\bibitem{G} V. Gasharov.
+\href{https://fpsac-archive.github.io/FPSAC94/ARTICLES/24Gasharov.pdf}{\emph{Incomparability graphs of $(3+1)$-free posets are $s$-positive}}.
+FPSAC (1994), Theorem 3 and its proof.
+\end{thebibliography}
+\end{document}
